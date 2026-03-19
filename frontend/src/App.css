@@ -1,0 +1,462 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ============================================================
+   NORATECH – DESIGN TOKENS  (Orange + Deep Teal theme)
+   ============================================================ */
+:root {
+  /* Backgrounds */
+  --bg-primary:    #0b1120;
+  --bg-secondary:  #101829;
+  --bg-card:       #141f33;
+  --bg-card-hover: #1a2840;
+  --bg-nav:        #0d1526;         /* always-visible navbar bg */
+
+  /* Brand colours */
+  --accent:        #ff7b2c;         /* vibrant orange – primary brand */
+  --accent-dark:   #e05c00;
+  --accent-light:  #ffab6e;
+  --accent-glow:   rgba(255,123,44,0.14);
+
+  --teal:          #00d4c8;         /* cool teal – secondary brand  */
+  --teal-dark:     #009e94;
+  --teal-glow:     rgba(0,212,200,0.12);
+
+  /* Text */
+  --text-primary:  #eef2ff;
+  --text-secondary:#9aaac8;
+  --text-muted:    #5a6a8a;
+
+  /* Borders */
+  --border:        rgba(255,123,44,0.14);
+  --border-teal:   rgba(0,212,200,0.18);
+  --border-strong: rgba(255,123,44,0.35);
+
+  /* Shadows */
+  --shadow:        0 8px 32px rgba(0,0,0,0.45);
+  --shadow-orange: 0 6px 28px rgba(255,123,44,0.30);
+  --shadow-teal:   0 6px 28px rgba(0,212,200,0.22);
+
+  /* Shape */
+  --radius:   12px;
+  --radius-lg:20px;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4,h5 {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+a { text-decoration:none; color:inherit; }
+
+button {
+  cursor:pointer; border:none; outline:none;
+  font-family:'Poppins', sans-serif;
+}
+
+img { max-width:100%; display:block; }
+
+/* ============================================================
+   NAVBAR – always solid, never invisible
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--bg-nav);
+  border-bottom: 2px solid var(--accent);
+  box-shadow: 0 4px 24px rgba(255,123,44,0.18);
+  padding: 0;
+  transition: box-shadow 0.3s;
+}
+
+.navbar.scrolled {
+  box-shadow: 0 6px 32px rgba(255,123,44,0.28);
+}
+
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Logo inside nav */
+.nav-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-brand-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--text-primary);
+  letter-spacing: 1.5px;
+  line-height: 1;
+}
+
+.nav-brand-name span { color: var(--accent); }
+
+.nav-brand-sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.52rem;
+  color: var(--teal);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Nav links */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+}
+
+.nav-links button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.87rem;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 8px;
+  letter-spacing: 0.3px;
+  transition: all 0.22s;
+  position: relative;
+}
+
+.nav-links button::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.25s;
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+  color: var(--text-primary);
+  background: var(--accent-glow);
+}
+
+.nav-links button.active::after,
+.nav-links button:hover::after {
+  width: 60%;
+}
+
+/* CTA button */
+.nav-cta {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff !important;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  box-shadow: var(--shadow-orange);
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(255,123,44,0.45);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(255,123,44,0.1);
+  border: 1px solid rgba(255,123,44,0.35) !important;
+  border-radius: 8px;
+  padding: 9px 11px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* Mobile dropdown */
+.mobile-menu {
+  background: var(--bg-nav);
+  border-top: 1px solid rgba(255,123,44,0.18);
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s ease;
+}
+
+.mobile-menu.open { max-height: 360px; }
+
+.mobile-menu ul {
+  list-style: none;
+  padding: 12px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-left: 3px solid transparent;
+  color: var(--text-secondary);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-radius: 0 8px 8px 0;
+  transition: all 0.2s;
+}
+
+.mobile-menu button:hover,
+.mobile-menu button.active {
+  background: var(--accent-glow);
+  color: var(--text-primary);
+  border-left-color: var(--accent);
+}
+
+.mobile-cta {
+  width: 100%;
+  margin-top: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 13px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none !important; }
+  .hamburger           { display: flex !important; }
+}
+
+/* ============================================================
+   SECTION HELPERS
+   ============================================================ */
+.section-tag {
+  display: inline-block;
+  background: var(--accent-glow);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  color: var(--text-primary);
+  line-height: 1.18;
+  margin-bottom: 16px;
+}
+
+.section-title span { color: var(--accent); }
+
+.section-subtitle {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.75;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.28s ease;
+  box-shadow: var(--shadow-orange);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(255,123,44,0.48);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 12px 26px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid var(--border-teal);
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--teal-glow);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-orange);
+}
+
+/* ============================================================
+   GRID BACKGROUND TEXTURE
+   ============================================================ */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,123,44,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,123,44,0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+  pointer-events: none;
+}
+
+/* ============================================================
+   FORM INPUTS
+   ============================================================ */
+.input {
+  width: 100%;
+  background: rgba(11,17,32,0.85);
+  border: 1px solid rgba(255,123,44,0.22);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--text-primary);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.87rem;
+  outline: none;
+  transition: border-color 0.22s;
+  box-sizing: border-box;
+}
+
+.input:focus { border-color: var(--accent); }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity:0; transform:translateX(-28px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%,100% { box-shadow:0 0 0 0 rgba(255,123,44,0.35); }
+  50%      { box-shadow:0 0 0 10px rgba(255,123,44,0); }
+}
+
+@keyframes spin-slow {
+  from { transform:rotate(0deg); }
+  to   { transform:rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position:-400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.text-accent  { color: var(--accent); }
+.text-teal    { color: var(--teal); }
+.text-muted   { color: var(--text-muted); }
+.text-center  { text-align: center; }
+
+.mt-4  { margin-top: 16px; }
+.mb-4  { margin-bottom: 16px; }
+.mb-8  { margin-bottom: 32px; }
+.mb-12 { margin-bottom: 48px; }
+
